@@ -1,0 +1,14 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="segment" params="name parent joint xyz length lower upper">
+    <link name="${name}">
+      <xacro:mass m=".56" xyz="0 0 ${length/2}" i=".011"/>
+      <xacro:solid xyz="0 0 ${length/2}" size=".06 .064 ${length}" color="${blue}"/>
+      <xacro:disk xyz="0 0 0" r=".054" l=".098" color="${dark}" rpy="1.570796 0 0"/>
+      <xacro:disk xyz="0 0 0" r=".029" l=".102" color="${gold}" rpy="1.570796 0 0"/>
+    </link>
+    <joint name="${joint}" type="revolute"><parent link="${parent}"/><child link="${name}"/><origin xyz="${xyz}"/><axis xyz="0 1 0"/><limit effort="60" velocity="1.2" lower="${lower}" upper="${upper}"/></joint>
+  </xacro:macro>
+  <xacro:segment name="upper" parent="base_link" joint="shoulder" xyz=".04 0 .54" length=".46" lower="-1.25" upper="1.65"/>
+  <xacro:segment name="forearm" parent="upper" joint="elbow" xyz="0 0 .46" length=".44" lower="-.1" upper="2.6"/>
+  <xacro:segment name="hand" parent="forearm" joint="wrist" xyz="0 0 .44" length=".075" lower="-.25" upper="2.65"/>
+</robot>

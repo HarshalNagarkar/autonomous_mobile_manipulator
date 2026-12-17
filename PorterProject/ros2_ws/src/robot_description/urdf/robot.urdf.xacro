@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="porter">
+  <xacro:macro name="mass" params="m xyz i">
+    <inertial><origin xyz="${xyz}"/><mass value="${m}"/><inertia ixx="${i}" iyy="${i}" izz="${i}" ixy="0" ixz="0" iyz="0"/></inertial>
+  </xacro:macro>
+  <xacro:macro name="box" params="xyz size color *extra">
+    <visual><origin xyz="${xyz}"/><geometry><box size="${size}"/></geometry><material name="paint_${color.replace(' ','_')}"><color rgba="${color} 1"/></material></visual>
+    <xacro:insert_block name="extra"/>
+  </xacro:macro>
+  <xacro:macro name="solid" params="xyz size color">
+    <xacro:box xyz="${xyz}" size="${size}" color="${color}">
+      <collision><origin xyz="${xyz}"/><geometry><box size="${size}"/></geometry></collision>
+    </xacro:box>
+  </xacro:macro>
+  <xacro:macro name="trim" params="xyz size color">
+    <visual><origin xyz="${xyz}"/><geometry><box size="${size}"/></geometry><material name="color_${color.replace(' ','_')}"><color rgba="${color} 1"/></material></visual>
+  </xacro:macro>
+  <xacro:macro name="disk" params="xyz r l color rpy:='0 0 0'">
+    <visual><origin xyz="${xyz}" rpy="${rpy}"/><geometry><cylinder radius="${r}" length="${l}"/></geometry><material name="disc_${color.replace(' ','_')}"><color rgba="${color} 1"/></material></visual>
+  </xacro:macro>
+  <xacro:property name="dark" value="0.075 0.105 0.15"/>
+  <xacro:property name="blue" value="0.08 0.36 0.63"/>
+  <xacro:property name="gold" value="1.0 0.57 0.055"/>
+  <xacro:property name="metal" value="0.48 0.57 0.64"/>
+  <xacro:include filename="components/base_geometry.xacro"/>
+  <xacro:include filename="components/sensor_geometry.xacro"/>
+  <xacro:include filename="components/wheel_geometry.xacro"/>
+  <xacro:include filename="components/arm_geometry.xacro"/>
+  <xacro:include filename="components/gripper_geometry.xacro"/>
+</robot>

@@ -1,0 +1,4 @@
+ros-jazzy-ros-base ros-jazzy-ros-gz-bridge ros-jazzy-ros-gz-sim ros-jazzy-robot-state-publisher ros-jazzy-xacro ros-jazzy-moveit-ros-move-group ros-jazzy-moveit-planners-ompl ros-jazzy-moveit-kinematics ros-jazzy-nav2-navfn-planner ros-jazzy-nav2-planner ros-jazzy-nav2-lifecycle-manager ros-jazzy-slam-toolbox python3-numpy python3-yaml libgl1-mesa-dri libglx-mesa0 mesa-utils
+g++ make cmake ros-jazzy-gz-sim-vendor ros-jazzy-gz-plugin-vendor ros-jazzy-moveit-simple-controller-manager
+python3-tk
+ros-jazzy-ament-cmake

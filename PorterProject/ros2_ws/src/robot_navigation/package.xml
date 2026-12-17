@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_navigation</name>
+  <version>1.0.0</version>
+  <description>Porter mobile manipulator robot navigation</description>
+  <maintainer email="maintainer@example.com">Porter project team</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>nav2_planner</depend>
+  <depend>nav2_navfn_planner</depend>
+  <depend>nav2_lifecycle_manager</depend>
+  <depend>slam_toolbox</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

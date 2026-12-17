@@ -1,0 +1,11 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="finger" params="name side">
+    <link name="${name}">
+      <xacro:mass m=".075" xyz="0 0 .047" i=".00019"/>
+      <xacro:solid xyz="0 0 .05" size=".067 .016 .096" color="${gold}"/>
+      <xacro:trim xyz="0 ${-side*.031} 0" size=".052 .076 .022" color="${dark}"/>
+    </link>
+    <joint name="${name}_joint" type="prismatic"><parent link="hand"/><child link="${name}"/><origin xyz="0 ${side*.088} .085"/><axis xyz="0 ${-side} 0"/><limit lower="0" upper=".042" effort="15" velocity=".09"/></joint>
+  </xacro:macro>
+  <xacro:finger name="left_finger" side="1"/><xacro:finger name="right_finger" side="-1"/>
+</robot>

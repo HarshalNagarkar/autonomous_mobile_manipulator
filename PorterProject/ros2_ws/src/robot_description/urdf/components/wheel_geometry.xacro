@@ -1,0 +1,15 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="wheel" params="name x y">
+    <link name="${name}">
+      <xacro:mass m="1.1" xyz="0 0 0" i=".007"/>
+      <xacro:disk xyz="0 0 0" r=".111" l=".081" color="0.034 0.043 0.054" rpy="1.570796 0 0"/>
+      <xacro:disk xyz="0 0 0" r=".074" l=".084" color="${metal}" rpy="1.570796 0 0"/>
+      <xacro:disk xyz="0 0 0" r=".038" l=".09" color="${gold}" rpy="1.570796 0 0"/>
+      <collision><origin rpy="1.570796 0 0"/><geometry><cylinder radius=".111" length=".081"/></geometry></collision>
+    </link>
+    <joint name="${name}_joint" type="continuous"><parent link="base_link"/><child link="${name}"/><origin xyz="${x} ${y} .111"/><axis xyz="0 1 0"/><limit effort="70" velocity="18"/></joint>
+    <gazebo reference="${name}"><mu1>0.65</mu1><mu2>0.65</mu2></gazebo>
+  </xacro:macro>
+  <xacro:wheel name="fl" x=".178" y=".258"/><xacro:wheel name="fr" x=".178" y="-.258"/>
+  <xacro:wheel name="rl" x="-.178" y=".258"/><xacro:wheel name="rr" x="-.178" y="-.258"/>
+</robot>

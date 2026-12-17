@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_simulation</name>
+  <version>1.0.0</version>
+  <description>Porter mobile manipulator robot simulation</description>
+  <maintainer email="maintainer@example.com">Porter project team</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>ros_gz_sim</depend>
+  <depend>xacro</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

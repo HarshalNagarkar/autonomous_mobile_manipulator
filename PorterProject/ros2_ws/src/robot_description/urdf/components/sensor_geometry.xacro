@@ -1,0 +1,9 @@
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="sensor_frame" params="name xyz">
+    <link name="${name}"/>
+    <joint name="${name}_mount" type="fixed"><parent link="base_link"/><child link="${name}"/><origin xyz="${xyz}"/></joint>
+  </xacro:macro>
+  <xacro:sensor_frame name="laser" xyz=".235 0 .373"/>
+  <xacro:sensor_frame name="rgbd" xyz=".28 -.18 .57"/>
+  <xacro:sensor_frame name="imu_link" xyz="0 0 .245"/>
+</robot>

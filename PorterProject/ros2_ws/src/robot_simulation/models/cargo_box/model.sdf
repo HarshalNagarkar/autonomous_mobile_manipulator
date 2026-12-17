@@ -1,0 +1,40 @@
+<sdf version="1.10"><model name="parcel">
+      <pose>4.6 0 .602 0 0 0</pose>
+      <link name="cube">
+        <inertial>
+          <mass>.045</mass>
+          <inertia>
+            <ixx>.000075</ixx>
+            <iyy>.000075</iyy>
+            <izz>.000075</izz>
+          </inertia>
+        </inertial>
+        <collision name="shape">
+          <geometry>
+            <box>
+              <size>.092 .082 .10</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="red">
+          <geometry>
+            <box>
+              <size>.10 .10 .10</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>.95 .015 .025 1</ambient>
+            <diffuse>.98 .012 .012 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>odom</odom_frame>
+        <robot_base_frame>base_link</robot_base_frame>
+        <odom_topic>/parcel_pose</odom_topic>
+        <tf_topic>/parcel_pose_gz_tf</tf_topic>
+        <dimensions>3</dimensions>
+        <odom_publish_frequency>40</odom_publish_frequency>
+      </plugin>
+    </model>
+    </sdf>

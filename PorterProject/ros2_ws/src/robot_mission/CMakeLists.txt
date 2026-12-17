@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(robot_mission)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY config robot_mission DESTINATION share/${PROJECT_NAME})
+ament_package()

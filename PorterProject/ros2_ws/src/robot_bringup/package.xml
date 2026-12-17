@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_bringup</name>
+  <version>1.0.0</version>
+  <description>Porter mobile manipulator robot bringup</description>
+  <maintainer email="maintainer@example.com">Porter project team</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <depend>ros_gz_bridge</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>robot_simulation</depend>
+  <depend>robot_mission</depend>
+  <depend>robot_control</depend>
+  <depend>robot_navigation</depend>
+  <depend>robot_description</depend>
+  <depend>robot_perception</depend>
+  <depend>robot_moveit_config</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>
